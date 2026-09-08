@@ -5,6 +5,18 @@
 #include <wtsapi32.h>
 
 /*
+    - When using -O3, GCC really wants to insert memset() calls.
+    - We will just provide a wrapped implementation of memset instead.
+*/
+
+PVOID  __wrap_memset(PVOID dst, BYTE data, SIZE_T count)
+{
+    __stosb(dst, data, count);
+    return dst;
+}
+
+
+/*
     - MinGW doesn't declare this symbol in its headers.
     - So declare it manually for use in our dynamic link library.
 */
