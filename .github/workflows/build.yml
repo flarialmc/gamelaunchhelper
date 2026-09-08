@@ -66,7 +66,7 @@ jobs:
           $Path = "$(Get-Location)\src\bin\gamelaunchhelper.dll"
           Move-Item "$Path" "cdn\launcher\gamelaunchhelper.dll" -Force
 
-          Set-Location "cdn" -Force
+          Set-Location "cdn"
 
           git config --global user.name "GitHub Actions Bot"
           git config --global user.email "actions@example.com"
