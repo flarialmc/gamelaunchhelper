@@ -64,9 +64,9 @@ jobs:
         shell: pwsh
         run: |
           $Path = "$(Get-Location)\src\bin\gamelaunchhelper.dll"
-          Move-Item "$Path" "cdn\launcher\gamelaunchhelper.dll"
+          Move-Item "$Path" "cdn\launcher\gamelaunchhelper.dll" -Force
 
-          Set-Location "cdn"
+          Set-Location "cdn" -Force
 
           git config --global user.name "GitHub Actions Bot"
           git config --global user.email "actions@example.com"
